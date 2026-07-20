@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandmaster PGN Analyzer</title>
+    <!-- Modern fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 22H5V20H19V22ZM17 18H7V15H17V18ZM15 13H9V10L7 8H17L15 10V13ZM12 6C13.1046 6 14 5.10457 14 4C14 2.89543 13.1046 2 12 2C10.8954 2 10 2.89543 10 4C10 5.10457 10.8954 6 12 6Z" fill="currentColor"/>
+                </svg>
+                <h1>Grandmaster AI</h1>
+            </div>
+            <p class="subtitle">Upload or paste your PGN for an expert-level analysis.</p>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section card">
+                
+                <div class="tabs">
+                    <button class="tab active" id="tab-paste">Paste PGN</button>
+                    <button class="tab" id="tab-upload">Upload File</button>
+                </div>
+
+                <div class="tab-content active" id="content-paste">
+                    <textarea id="pgn-textarea" placeholder="Paste your raw PGN text here...
+Example:
+[Event 'FIDE World Cup 2023']
+[White 'Carlsen, Magnus']
+[Black 'Praggnanandhaa, R']
+1. e4 e5 2. Nf3..."></textarea>
+                </div>
+
+                <div class="tab-content" id="content-upload">
+                    <div class="file-drop-area" id="file-drop-area">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag and drop a .pgn file here</p>
+                        <span>or</span>
+                        <input type="file" id="pgn-file-input" accept=".pgn">
+                        <label for="pgn-file-input" class="btn btn-secondary">Browse Files</label>
+                        <p id="file-name" class="file-name"></p>
+                    </div>
+                </div>
+
+                <button id="analyze-btn" class="btn btn-primary">
+                    <span class="btn-text">Analyze Game</span>
+                    <div class="spinner" id="analyze-spinner" style="display: none;"></div>
+                </button>
+                <div id="error-message" class="error-message"></div>
+            </section>
+
+            <section class="results-section card" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Analysis Report</h2>
+                    <button id="reset-btn" class="btn btn-icon" title="Analyze another game">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="analysis-content" class="markdown-body">
+                    <!-- Markdown will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
